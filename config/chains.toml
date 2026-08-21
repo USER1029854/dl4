@@ -1,0 +1,112 @@
+# Chain registry for the read-only client.
+#
+# Routing: the client prefers Etherscan V2 (single multichain endpoint, keyed by
+# `id`) when `etherscan_v2 = true`, otherwise it uses the chain's Blockscout
+# instance. `rpc_env` names an OPTIONAL environment variable that may hold a
+# private JSON-RPC URL; if set it is tried first. Public RPCs are best-effort
+# only (often blocked by egress proxies) and are never required.
+#
+# `etherscan_v2` reflects what THIS Etherscan key's plan actually returns
+# (measured, not assumed). Chains gated behind a paid plan are marked false and
+# fall back to Blockscout so coverage degrades gracefully instead of failing.
+
+[[chain]]
+id = 1
+name = "ethereum"
+etherscan_v2 = true
+blockscout = "https://eth.blockscout.com"
+explorer = "https://etherscan.io"
+symbol = "ETH"
+rpc_env = "ETH_RPC_URL"
+
+[[chain]]
+id = 42161
+name = "arbitrum"
+etherscan_v2 = true
+blockscout = "https://arbitrum.blockscout.com"
+explorer = "https://arbiscan.io"
+symbol = "ETH"
+rpc_env = "ARBITRUM_RPC_URL"
+
+[[chain]]
+id = 137
+name = "polygon"
+etherscan_v2 = true
+blockscout = "https://polygon.blockscout.com"
+explorer = "https://polygonscan.com"
+symbol = "POL"
+rpc_env = "POLYGON_RPC_URL"
+
+[[chain]]
+id = 100
+name = "gnosis"
+etherscan_v2 = true
+blockscout = "https://gnosis.blockscout.com"
+explorer = "https://gnosisscan.io"
+symbol = "xDAI"
+rpc_env = "GNOSIS_RPC_URL"
+
+[[chain]]
+id = 59144
+name = "linea"
+etherscan_v2 = true
+blockscout = "https://explorer.linea.build"
+explorer = "https://lineascan.build"
+symbol = "ETH"
+rpc_env = "LINEA_RPC_URL"
+
+[[chain]]
+id = 5000
+name = "mantle"
+etherscan_v2 = true
+blockscout = "https://explorer.mantle.xyz"
+explorer = "https://mantlescan.xyz"
+symbol = "MNT"
+rpc_env = "MANTLE_RPC_URL"
+
+[[chain]]
+id = 81457
+name = "blast"
+etherscan_v2 = true
+blockscout = "https://blast.blockscout.com"
+explorer = "https://blastscan.io"
+symbol = "ETH"
+rpc_env = "BLAST_RPC_URL"
+
+# --- Etherscan V2 present but gated behind a paid plan on this key ---
+# Marked false so the client uses Blockscout instead of erroring.
+[[chain]]
+id = 10
+name = "optimism"
+etherscan_v2 = false
+blockscout = "https://optimism.blockscout.com"
+explorer = "https://optimistic.etherscan.io"
+symbol = "ETH"
+rpc_env = "OPTIMISM_RPC_URL"
+
+[[chain]]
+id = 8453
+name = "base"
+etherscan_v2 = false
+blockscout = "https://base.blockscout.com"
+explorer = "https://basescan.org"
+symbol = "ETH"
+rpc_env = "BASE_RPC_URL"
+
+[[chain]]
+id = 56
+name = "bsc"
+etherscan_v2 = false
+blockscout = ""
+explorer = "https://bscscan.com"
+symbol = "BNB"
+rpc_env = "BSC_RPC_URL"
+
+[[chain]]
+id = 43114
+name = "avalanche"
+etherscan_v2 = false
+blockscout = ""
+explorer = "https://snowtrace.io"
+symbol = "AVAX"
+rpc_env = "AVALANCHE_RPC_URL"

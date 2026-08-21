@@ -1,0 +1,18 @@
+# Acknowledged-but-unfixed findings (selector #4). Competition/audit reports contain
+# issues judged VALID and then declined/disputed/acknowledged. They are documented,
+# public, and still live. The question is never 'does this bug exist' (it does) but
+# whether the deployment has since DRIFTED in a way that raises its severity, or now
+# composes with something newer. The selector surfaces each and marks it hot when the
+# target's bytecode has changed since the acknowledgement (drift => re-severity).
+#
+# Seeded with one illustrative shape; harvest per monitored protocol.
+
+# [[finding]]
+# protocol = "Example Protocol"
+# chain = 1
+# address = "0x..."
+# title = "Rounding in share price on first deposit"
+# severity = "medium"
+# status = "acknowledged"                 # acknowledged | disputed | wont-fix
+# source_url = "https://code4rena.com/reports/2026-01-example#m-01"
+# acknowledged_codehash = "0x..."          # canonical codehash at acknowledgement time

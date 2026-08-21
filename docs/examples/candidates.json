@@ -1,0 +1,654 @@
+{
+  "generated_at": "2026-08-21T11:47:57Z",
+  "candidates": [
+    {
+      "id": "lido-steth-eth",
+      "protocol": "Lido stETH",
+      "chain": 1,
+      "chain_name": "ethereum",
+      "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+      "kind": "proxy",
+      "group": "lido-steth",
+      "value_model": "Rebasing LST. Backing = total pooled ether the protocol controls (buffered + staked). Share price = pooledEther / totalShares; holder value tracks it.",
+      "status": "PROMOTED (queue #3)",
+      "program": {
+        "id": "lido",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/lido/",
+        "ceiling_realistic_usd": 300000.0,
+        "ceiling_max_usd": 2000000.0,
+        "severity_floor": "low",
+        "pays_history": true,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 40275015492.440674,
+      "value_is_lead": false,
+      "value_breakdown": [
+        {
+          "method": "view_uint",
+          "symbol": "ETH",
+          "ok": true,
+          "amount": 9589289.402962064,
+          "usd": 40275015492.440674,
+          "source": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.getTotalPooledEther()"
+        }
+      ],
+      "scope_status": "in_scope",
+      "duplicate_risk": {
+        "score": 0.45,
+        "factors": [
+          "+0.45 3 published audit(s)",
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "MODERATE duplicate risk (0.45): some coverage; a finding may be contested but is not crowded.",
+        "n_audits": 3,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "freshness",
+        "divergence",
+        "config_drift"
+      ],
+      "prior_art": [
+        {
+          "kind": "audit",
+          "label": "Lido audits register (OpenZeppelin, ChainSecurity, MixBytes, Statemind, Sigma Prime, ...)",
+          "url": "https://github.com/lidofinance/audits"
+        },
+        {
+          "kind": "audit",
+          "label": "Lido formal verification (Certora)",
+          "url": "https://github.com/lidofinance/audits"
+        },
+        {
+          "kind": "audit",
+          "label": "Lido V2 upgrade audits",
+          "url": "https://github.com/lidofinance/audits"
+        }
+      ],
+      "contracts": [
+        {
+          "role": "entry/proxy",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "name": "AppProxyUpgradeable",
+          "verified": true,
+          "is_proxy": true,
+          "proxy_method": "blockscout:auto",
+          "implementation": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+          "implementation_name": "Lido",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "note": ""
+        },
+        {
+          "role": "implementation",
+          "address": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+          "name": "Lido",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x028271e30a695c0527a0c50ca30603fed004cdb0",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "aave-v3-pool-eth",
+      "protocol": "Aave V3 Pool",
+      "chain": 1,
+      "chain_name": "ethereum",
+      "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "kind": "proxy",
+      "group": "aave-v3-pool",
+      "value_model": "Upgradeable lending pool behind a TransparentProxy. Value is indirect (held in per-reserve aTokens/underlying), so TVL is a lead, not a summable pool balance; confirm reserves downstream.",
+      "status": "PROMOTED (queue #2)",
+      "program": {
+        "id": "aave-v3",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/aavev3/",
+        "ceiling_realistic_usd": 150000.0,
+        "ceiling_max_usd": 1000000.0,
+        "severity_floor": "low",
+        "pays_history": true,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 20000000000.0,
+      "value_is_lead": true,
+      "value_breakdown": [
+        {
+          "method": "tvl_hint",
+          "usd": 20000000000.0,
+          "source": "defillama:aave-v3 (lead only)",
+          "ok": true
+        }
+      ],
+      "scope_status": "in_scope",
+      "duplicate_risk": {
+        "score": 0.45,
+        "factors": [
+          "+0.45 3 published audit(s)",
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "MODERATE duplicate risk (0.45): some coverage; a finding may be contested but is not crowded.",
+        "n_audits": 3,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "freshness",
+        "divergence",
+        "config_drift"
+      ],
+      "prior_art": [
+        {
+          "kind": "audit",
+          "label": "Aave V3 audits (SigmaPrime, ABDK, OpenZeppelin, PeckShield, Trail of Bits)",
+          "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+        },
+        {
+          "kind": "audit",
+          "label": "Aave V3 formal verification (Certora)",
+          "url": "https://github.com/aave/aave-v3-core/tree/master/certora"
+        },
+        {
+          "kind": "audit",
+          "label": "Aave V3.1 / V3.2 update audits",
+          "url": "https://github.com/bgd-labs/aave-v3-origin"
+        }
+      ],
+      "contracts": [
+        {
+          "role": "entry/proxy",
+          "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "name": "InitializableImmutableAdminUpgradeabilityProxy",
+          "verified": true,
+          "is_proxy": true,
+          "proxy_method": "eip1967",
+          "implementation": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+          "implementation_name": "PoolInstance",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+          "note": ""
+        },
+        {
+          "role": "implementation",
+          "address": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+          "name": "PoolInstance",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x728a138a4823392c2efa55e028d434f526fe03cf",
+          "note": ""
+        },
+        {
+          "role": "PoolAddressesProvider",
+          "address": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+          "name": "PoolAddressesProvider",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+          "note": "via entry.ADDRESSES_PROVIDER()"
+        },
+        {
+          "role": "PoolConfigurator",
+          "address": "0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+          "name": "InitializableImmutableAdminUpgradeabilityProxy",
+          "verified": true,
+          "is_proxy": true,
+          "proxy_method": "eip1967",
+          "implementation": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "implementation_name": "PoolConfiguratorInstance",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+          "note": "via PoolAddressesProvider.getPoolConfigurator()"
+        },
+        {
+          "role": "PoolConfigurator implementation",
+          "address": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "name": "PoolConfiguratorInstance",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "note": ""
+        },
+        {
+          "role": "ACLManager",
+          "address": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+          "name": "ACLManager",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+          "note": "via PoolAddressesProvider.getACLManager()"
+        },
+        {
+          "role": "PriceOracle",
+          "address": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+          "name": "AaveOracle",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x54586be62e3c3580375ae3723c145253060ca0c2",
+          "note": "via PoolAddressesProvider.getPriceOracle()"
+        },
+        {
+          "role": "PoolDataProvider",
+          "address": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+          "name": "AaveProtocolDataProvider",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+          "note": "via PoolAddressesProvider.getPoolDataProvider()"
+        },
+        {
+          "role": "ACLAdmin",
+          "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+          "name": "Executor",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+          "note": "via PoolAddressesProvider.getACLAdmin()"
+        }
+      ]
+    },
+    {
+      "id": "aave-v3-pool-arb",
+      "protocol": "Aave V3 Pool",
+      "chain": 42161,
+      "chain_name": "arbitrum",
+      "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+      "kind": "proxy",
+      "group": "aave-v3-pool",
+      "value_model": "Same Aave V3 Pool implementation on Arbitrum; compare impl bytecode + admin/params against the mainnet instance (config-drift).",
+      "status": "PROMOTED (queue #1)",
+      "program": {
+        "id": "aave-v3",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/aavev3/",
+        "ceiling_realistic_usd": 150000.0,
+        "ceiling_max_usd": 1000000.0,
+        "severity_floor": "low",
+        "pays_history": true,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 800000000.0,
+      "value_is_lead": true,
+      "value_breakdown": [
+        {
+          "method": "tvl_hint",
+          "usd": 800000000.0,
+          "source": "defillama:aave-v3 arbitrum (lead only)",
+          "ok": true
+        }
+      ],
+      "scope_status": "in_scope",
+      "duplicate_risk": {
+        "score": 0.15,
+        "factors": [
+          "+0.15 1 published audit(s)",
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "LOW duplicate risk (0.15): few eyes here --- a correct finding is likely still unclaimed.",
+        "n_audits": 1,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "freshness",
+        "config_drift"
+      ],
+      "prior_art": [
+        {
+          "kind": "audit",
+          "label": "Aave V3 audits (shared codebase)",
+          "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+        }
+      ],
+      "contracts": [
+        {
+          "role": "entry/proxy",
+          "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "name": "InitializableImmutableAdminUpgradeabilityProxy",
+          "verified": true,
+          "is_proxy": true,
+          "proxy_method": "eip1967",
+          "implementation": "0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+          "implementation_name": "L2PoolInstance",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "note": ""
+        },
+        {
+          "role": "implementation",
+          "address": "0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+          "name": "L2PoolInstance",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+          "note": ""
+        },
+        {
+          "role": "PoolAddressesProvider",
+          "address": "0xa97684ead0e402dc232d5a977953df7ecbab3cdb",
+          "name": "PoolAddressesProvider",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xa97684ead0e402dc232d5a977953df7ecbab3cdb",
+          "note": "via entry.ADDRESSES_PROVIDER()"
+        },
+        {
+          "role": "PoolConfigurator",
+          "address": "0x8145edddf43f50276641b55bd3ad95944510021e",
+          "name": "InitializableImmutableAdminUpgradeabilityProxy",
+          "verified": true,
+          "is_proxy": true,
+          "proxy_method": "eip1967",
+          "implementation": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "implementation_name": "PoolConfiguratorInstance",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0x8145edddf43f50276641b55bd3ad95944510021e",
+          "note": "via PoolAddressesProvider.getPoolConfigurator()"
+        },
+        {
+          "role": "PoolConfigurator implementation",
+          "address": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "name": "PoolConfiguratorInstance",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+          "note": ""
+        },
+        {
+          "role": "ACLManager",
+          "address": "0xa72636cbcaa8f5ff95b2cc47f3cdee83f3294a0b",
+          "name": "ACLManager",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xa72636cbcaa8f5ff95b2cc47f3cdee83f3294a0b",
+          "note": "via PoolAddressesProvider.getACLManager()"
+        },
+        {
+          "role": "PriceOracle",
+          "address": "0xb56c2f0b653b2e0b10c9b928c8580ac5df02c7c7",
+          "name": "AaveOracle",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xb56c2f0b653b2e0b10c9b928c8580ac5df02c7c7",
+          "note": "via PoolAddressesProvider.getPriceOracle()"
+        },
+        {
+          "role": "PoolDataProvider",
+          "address": "0x243aa95cac2a25651eda86e80bee66114413c43b",
+          "name": "AaveProtocolDataProvider",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0x243aa95cac2a25651eda86e80bee66114413c43b",
+          "note": "via PoolAddressesProvider.getPoolDataProvider()"
+        },
+        {
+          "role": "ACLAdmin",
+          "address": "0xff1137243698caa18ee364cc966cf0e02a4e6327",
+          "name": "Executor",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xff1137243698caa18ee364cc966cf0e02a4e6327",
+          "note": "via PoolAddressesProvider.getACLAdmin()"
+        }
+      ]
+    },
+    {
+      "id": "multicall3-eth",
+      "protocol": "Multicall3",
+      "chain": 1,
+      "chain_name": "ethereum",
+      "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+      "kind": "contract",
+      "group": "multicall3",
+      "value_model": "Stateless aggregator; holds no value, governs nothing. Present as a config-drift negative control and known-good-template exclusion demonstration.",
+      "status": "EXCLUDED: byte-identical to known-good template: Multicall3 (deployed identically across chains) (canonical codehash 0x51abac3e901750a3...)",
+      "program": {
+        "id": "none",
+        "venue": "none",
+        "url": "",
+        "ceiling_realistic_usd": 0.0,
+        "ceiling_max_usd": 0.0,
+        "severity_floor": "none",
+        "pays_history": false,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 0.0,
+      "value_is_lead": false,
+      "value_breakdown": [],
+      "scope_status": "unconfirmed",
+      "duplicate_risk": {
+        "score": 0.0,
+        "factors": [
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "LOW duplicate risk (0.0): few eyes here --- a correct finding is likely still unclaimed.",
+        "n_audits": 0,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "config_drift"
+      ],
+      "prior_art": [],
+      "contracts": [
+        {
+          "role": "entry",
+          "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+          "name": "Multicall3",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0xcA11bde05977b3631167028862bE2a173976CA11",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "multicall3-arb",
+      "protocol": "Multicall3",
+      "chain": 42161,
+      "chain_name": "arbitrum",
+      "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+      "kind": "contract",
+      "group": "multicall3",
+      "value_model": "Multicall3 on Arbitrum --- expected byte-identical to mainnet.",
+      "status": "EXCLUDED: byte-identical to known-good template: Multicall3 (deployed identically across chains) (canonical codehash 0x51abac3e901750a3...)",
+      "program": {
+        "id": "none",
+        "venue": "none",
+        "url": "",
+        "ceiling_realistic_usd": 0.0,
+        "ceiling_max_usd": 0.0,
+        "severity_floor": "none",
+        "pays_history": false,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 0.0,
+      "value_is_lead": false,
+      "value_breakdown": [],
+      "scope_status": "unconfirmed",
+      "duplicate_risk": {
+        "score": 0.0,
+        "factors": [
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "LOW duplicate risk (0.0): few eyes here --- a correct finding is likely still unclaimed.",
+        "n_audits": 0,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "config_drift"
+      ],
+      "prior_art": [],
+      "contracts": [
+        {
+          "role": "entry",
+          "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+          "name": "Multicall3",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://arbiscan.io/address/0xcA11bde05977b3631167028862bE2a173976CA11",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "weth9-eth",
+      "protocol": "WETH9",
+      "chain": 1,
+      "chain_name": "ethereum",
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "kind": "contract",
+      "group": "weth9",
+      "value_model": "Canonical wrapped ETH. Contract's own native balance == total wrapped supply (directly summable). Included to exercise exclusion + gate paths.",
+      "status": "EXCLUDED: byte-identical to known-good template: WETH9 (canonical wrapped ether) (canonical codehash 0x2ed19494e7def0c0...)",
+      "program": {
+        "id": "none",
+        "venue": "none",
+        "url": "",
+        "ceiling_realistic_usd": 0.0,
+        "ceiling_max_usd": 0.0,
+        "severity_floor": "none",
+        "pays_history": false,
+        "stale": false,
+        "cost_usd": 1500.0
+      },
+      "live_value_usd": 0.0,
+      "value_is_lead": false,
+      "value_breakdown": [],
+      "scope_status": "unconfirmed",
+      "duplicate_risk": {
+        "score": 0.0,
+        "factors": [
+          "~0.00 deployed-age unknown (monitor will accumulate first-seen)"
+        ],
+        "summary": "LOW duplicate risk (0.0): few eyes here --- a correct finding is likely still unclaimed.",
+        "n_audits": 0,
+        "n_competitions": 0,
+        "n_incidents": 0,
+        "deployed_days": null
+      },
+      "selectors": [
+        "divergence"
+      ],
+      "prior_art": [],
+      "contracts": [
+        {
+          "role": "entry",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "name": "WETH9",
+          "verified": true,
+          "is_proxy": false,
+          "proxy_method": "",
+          "implementation": "",
+          "implementation_name": "",
+          "admin": "",
+          "beacon": "",
+          "explorer": "https://etherscan.io/address/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

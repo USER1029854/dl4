@@ -1,0 +1,88 @@
+# Bounty-program registry --- the data behind the economic gate.
+#
+# IMPORTANT: these figures are OPERATOR-MAINTAINED and must be re-read against
+# the live program page before a target is promoted. Each entry carries `as_of`
+# and `source_url`; the gate flags an entry whose `as_of` is older than
+# policy.program_staleness_days as "stale" and downgrades scope to "unconfirmed".
+# `verified = false` means "shape is known, exact numbers need a human re-read."
+# Nothing here is a source of truth; it is a lead the gate prices and the audit
+# stage confirms.
+#
+# Fields:
+#   venue           payment venue: immunefi | cantina | code4rena | self | none
+#   max_bounty_usd  program maximum (the ceiling the gate compares against cost)
+#   severity_floor  lowest severity that pays: none|low|medium|high|critical
+#   pays_history    demonstrated history of paying on disclosure (bool)
+#   [program.scope] optional explicit in-scope addresses per chain-id; empty =>
+#                   scope is "unconfirmed" and must be checked against scope_url.
+
+[[program]]
+id = "aave-v3"
+protocol = "Aave V3"
+venue = "immunefi"
+url = "https://immunefi.com/bug-bounty/aavev3/"
+scope_url = "https://immunefi.com/bug-bounty/aavev3/scope/"
+max_bounty_usd = 1_000_000
+severity_floor = "low"
+pays_history = true
+verified = false
+as_of = "2026-08-01"
+[program.scope]
+1 = ["0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"]      # Pool proxy (mainnet)
+42161 = ["0x794a61358D6845594F94dc1DB02A252b5b4814aD"]  # Pool proxy (Arbitrum)
+
+[[program]]
+id = "uniswap"
+protocol = "Uniswap Protocol"
+venue = "cantina"
+url = "https://cantina.xyz/bounties/uniswap"
+scope_url = "https://cantina.xyz/bounties/uniswap"
+max_bounty_usd = 15_500_000
+severity_floor = "medium"
+pays_history = true
+verified = false
+as_of = "2026-08-01"
+[program.scope]
+
+[[program]]
+id = "lido"
+protocol = "Lido"
+venue = "immunefi"
+url = "https://immunefi.com/bug-bounty/lido/"
+scope_url = "https://immunefi.com/bug-bounty/lido/scope/"
+max_bounty_usd = 2_000_000
+severity_floor = "low"
+pays_history = true
+verified = false
+as_of = "2026-08-01"
+[program.scope]
+1 = ["0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"]   # stETH proxy (mainnet)
+
+[[program]]
+id = "compound-v3"
+protocol = "Compound III (Comet)"
+venue = "immunefi"
+url = "https://immunefi.com/bug-bounty/compound/"
+scope_url = "https://immunefi.com/bug-bounty/compound/scope/"
+max_bounty_usd = 1_000_000
+severity_floor = "low"
+pays_history = true
+verified = false
+as_of = "2026-08-01"
+[program.scope]
+
+# A deliberately small program to exercise the ceiling-below-cost gate: a
+# realistic newer-chain deployment whose max payout can fall under audit cost
+# for the severities you could plausibly find.
+[[program]]
+id = "example-small-cap"
+protocol = "Example Small-Cap (placeholder)"
+venue = "self"
+url = "https://example.com/security"
+scope_url = "https://example.com/security"
+max_bounty_usd = 5_000
+severity_floor = "high"
+pays_history = false
+verified = false
+as_of = "2026-08-01"
+[program.scope]
