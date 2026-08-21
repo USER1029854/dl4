@@ -1,0 +1,24 @@
+# Incident feed for the fork-propagation selector (selector #2). This is meant to be
+# fed by an ALERTING job on incident feeds (Rekt, BlockSec, official disclosures),
+# because the window is hours-to-days: a six-hour-old pattern is the highest-value
+# thing on the queue; a six-month-old one is cold.
+#
+# For each incident: the vulnerable reference deployment, the 4-byte selectors a
+# PATCHED build contains (absence => unfixed), a similarity threshold, and the
+# candidate deployments (or groups) to scan. The selector fetches each candidate's
+# bytecode, measures structural similarity to the vulnerable reference, and flags
+# those that are similar AND missing every fix marker.
+#
+# Seeded with one illustrative (dated) entry; replace with live incidents.
+
+# [[incident]]
+# name = "example-reentrancy-2026-08"
+# date = "2026-08-20"
+# ref_chain = 1
+# ref_address = "0xVULNERABLE..."         # the exploited contract (vulnerable code)
+# fix_selectors = ["0x12345678"]           # a patched fork contains these; absence = unfixed
+# similarity_threshold = 0.85
+# candidates = [
+#   {chain = 1, address = "0xFORK1..."},
+#   {chain = 42161, address = "0xFORK2..."},
+# ]

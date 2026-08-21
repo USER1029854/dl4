@@ -1,0 +1,16 @@
+# Open audit-competition calendar (operator-maintained). A target inside an ACTIVE
+# competition is a hard exclusion: you would compete against hundreds of hunters on
+# a fixed pool with duplicates splitting the award. Note it, revisit after close ---
+# the post-competition deployment is often more interesting than the competition was.
+#
+# Match is by protocol name (case-insensitive substring) and/or explicit addresses.
+# `ends` is an ISO date; entries past their end date no longer exclude.
+# (Seeded empty with one illustrative shape; feed from Cantina/Code4rena/Sherlock.)
+
+# [[competition]]
+# platform = "code4rena"
+# protocol = "Example Protocol"
+# url = "https://code4rena.com/audits/2026-08-example"
+# addresses = ["0x..."]
+# starts = "2026-08-10"
+# ends = "2026-09-01"

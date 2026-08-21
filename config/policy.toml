@@ -1,0 +1,43 @@
+# Policy / cost model. These constants turn the four economic-gate questions
+# into numbers. Tune to your real audit cost and risk tolerance.
+
+[cost]
+# What one downstream full audit costs you, all-in (tokens + wall-clock priced
+# as opportunity cost), expressed in USD. The gate rejects any target whose
+# realistic payout ceiling for the severity you could plausibly find is below
+# this. Raise it and the queue shortens toward only high-ceiling targets.
+audit_cost_usd = 1_500
+# Extra cost added when required contracts are unverified and must be decompiled.
+unverified_surcharge_usd = 1_200
+
+[gate]
+# A target must hold at least this much live value (or govern this much) to pass
+# the "live value now" check. Below it, the downstream reachability gate fails.
+min_live_value_usd = 250_000
+# Fraction of a program's max_bounty_usd you treat as the *realistic* ceiling for
+# the severity you can plausibly find (max is paid only for the rarest crits).
+realistic_ceiling_fraction = 0.15
+# A program entry older than this many days is treated as stale: scope drops to
+# "unconfirmed" and the entry is flagged for re-read before promotion.
+program_staleness_days = 45
+
+[freshness]
+# An upgrade/newly-deployed contract is "fresh" (competition coverage has likely
+# not arrived) for this many days after the change is first observed.
+window_days = 14
+
+[duplicate]
+# Weights for the duplicate-risk score (0=nobody watching .. 1=everyone is).
+# Each factor contributes; the score is clamped to [0,1]. See discovery/duplicate.py.
+per_published_audit = 0.15
+recent_competition = 0.35
+active_bounty_engagement = 0.10
+fork_of_reviewed = 0.20
+# Bytecode unchanged for a long time => more eyes have passed; add slowly.
+per_year_deployed = 0.08
+
+[ranking]
+# Expected-value payout proxy used when ranking (USD). EV =
+# P(bug) * P(nobody-first) * realistic_ceiling ; P(find) is the downstream term.
+# A hard-firing mechanical selector raises P(bug); duplicate risk lowers
+# P(nobody-first). See discovery/ranking.py.

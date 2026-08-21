@@ -1,0 +1,14 @@
+# Operator-maintained spot prices for USD conversion of live value. A LEAD, not a
+# source of truth: stamped with as_of and re-read downstream. Stables pinned to 1.
+as_of = "2026-08-21"
+[usd]
+ETH = 4200
+BTC = 115000
+MNT = 0.9
+POL = 0.55
+BNB = 900
+AVAX = 30
+xDAI = 1
+USDC = 1
+USDT = 1
+DAI = 1

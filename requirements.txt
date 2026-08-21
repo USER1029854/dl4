@@ -1,0 +1,3 @@
+# Only one third-party dependency. Everything else is Python 3.11 stdlib
+# (tomllib for config, sqlite3 for state, hashlib/hmac, urllib as HTTP fallback).
+requests>=2.28
