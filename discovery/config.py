@@ -141,6 +141,19 @@ class PriorArt:
 
 
 @dataclass(frozen=True)
+class RelatedCall:
+    """A view getter that returns a related contract's address.
+
+    `on` optionally names an earlier related-call label to call the getter on that
+    resolved address instead of the target (e.g. call getPool() on the resolved
+    PoolAddressesProvider). This is how a candidate's full contract set is walked.
+    """
+    label: str
+    signature: str
+    on: str = ""
+
+
+@dataclass(frozen=True)
 class Target:
     id: str
     protocol: str
@@ -155,6 +168,7 @@ class Target:
     tvl_hint_source: str = ""
     value_calls: tuple[ValueCall, ...] = ()
     prior_art: tuple[PriorArt, ...] = ()
+    related_calls: tuple[RelatedCall, ...] = ()
 
     @property
     def key(self) -> str:
@@ -178,6 +192,10 @@ def _target_from_toml(t: dict[str, Any]) -> Target:
                  url=p.get("url", ""), date=p.get("date", ""))
         for p in t.get("prior_art", [])
     )
+    rc = tuple(
+        RelatedCall(label=r["label"], signature=r["signature"], on=r.get("on", ""))
+        for r in t.get("related_calls", [])
+    )
     return Target(
         id=t["id"], protocol=t["protocol"], chain=int(t["chain"]),
         address=t["address"], program=t.get("program", "none"),
@@ -186,7 +204,7 @@ def _target_from_toml(t: dict[str, Any]) -> Target:
         selectors=tuple(t.get("selectors", [])),
         tvl_hint_usd=float(t.get("tvl_hint_usd", 0.0)),
         tvl_hint_source=t.get("tvl_hint_source", ""),
-        value_calls=vcs, prior_art=pa,
+        value_calls=vcs, prior_art=pa, related_calls=rc,
     )
 
 

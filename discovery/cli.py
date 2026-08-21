@@ -128,6 +128,28 @@ def cmd_verify(args):
           f"({'etherscan-v2' if ch and ch.etherscan_v2 else 'blockscout'})")
 
 
+def cmd_candidates(args):
+    from . import inventory
+    from .dossier import now_iso
+    import json as _json
+    from pathlib import Path
+    cfg, cl, st = _ctx()
+    invs = inventory.build_inventory(cfg, cl, st)
+    md = inventory.render_markdown(cfg, invs, generated_at=now_iso())
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "candidates.md").write_text(md)
+    (out / "candidates.json").write_text(_json.dumps(
+        {"generated_at": now_iso(), "candidates": [iv.to_json() for iv in invs]},
+        indent=2, default=str))
+    print(f"{len(invs)} candidate(s) -> {args.out}/candidates.md, {args.out}/candidates.json\n")
+    for iv in invs:
+        n = len([c for c in iv.contracts if c.address])
+        print(f"  {iv.protocol:16s} {iv.chain_name:9s} {iv.status.split(':')[0]:20s} "
+              f"{n:>2} contracts  entry={iv.address}")
+    print(f"\nhttp={cl.stats.get('http')} cache={cl.stats.get('cache')} errors={cl.stats.get('errors')}")
+
+
 def cmd_sweep(args):
     from .sweep import cold_sweep
     cfg, cl, st = _ctx()
@@ -214,6 +236,10 @@ def build_parser():
     pr.set_defaults(func=cmd_run)
 
     sub.add_parser("queue", help="show current queue").set_defaults(func=cmd_queue)
+
+    pc = sub.add_parser("candidates", help="write the per-candidate contract inventory")
+    pc.add_argument("--out", default="output")
+    pc.set_defaults(func=cmd_candidates)
 
     pd = sub.add_parser("dossier", help="print a dossier")
     pd.add_argument("key")

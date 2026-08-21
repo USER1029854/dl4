@@ -50,6 +50,7 @@ commit** (the cache key strips the api key; `.gitignore` blocks state/secrets).
 python -m discovery.cli monitor          # standing monitor: snapshot + diff the watchlist
 python -m discovery.cli run              # full pipeline -> ranked queue + dossiers in output/
 python -m discovery.cli queue            # show the current queue
+python -m discovery.cli candidates       # write output/candidates.{md,json}: every candidate + ALL its contracts
 python -m discovery.cli dossier <key>    # print one dossier (target_key or address)
 python -m discovery.cli gate <target_id> # run the 4-check economic gate on a target
 python -m discovery.cli verify 8453 0x…  # pre-promotion mechanical checks on any address
@@ -61,6 +62,19 @@ python -m discovery.cli register rebuttal derive
 
 A worked example queue and dossiers (generated live from mainnet/Arbitrum) are in
 [`docs/examples/`](docs/examples/).
+
+### Candidate contract inventory
+
+`candidates` writes one clear reference — [`docs/examples/candidates.md`](docs/examples/candidates.md)
+— listing **every watchlist candidate with all of its contracts resolved live**:
+the entry/proxy, its implementation (with verified name), admin/beacon, and the
+protocol's related system contracts walked via view getters. For Aave that means the
+Pool, PoolAddressesProvider, PoolConfigurator (+ its implementation), ACLManager,
+AaveOracle, AaveProtocolDataProvider, and the ACLAdmin/Executor — each with an
+explorer link — alongside the economic-gate numbers, duplicate risk, and status
+(promoted / excluded / gate-rejected). Related contracts are declared per target as
+`[[target.related_calls]]` in `watchlist.toml` (a getter signature and optional `on`
+= which resolved address to call it against), so the walk extends to any protocol.
 
 ## The economic gate (applied first, cheapest check first)
 

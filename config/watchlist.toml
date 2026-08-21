@@ -64,6 +64,30 @@ url = "https://github.com/aave/aave-v3-core/tree/master/certora"
 kind = "audit"
 label = "Aave V3.1 / V3.2 update audits"
 url = "https://github.com/bgd-labs/aave-v3-origin"
+# related system contracts, walked live via view getters (see `candidates` command)
+[[target.related_calls]]
+label = "PoolAddressesProvider"
+signature = "ADDRESSES_PROVIDER()"
+[[target.related_calls]]
+label = "PoolConfigurator"
+signature = "getPoolConfigurator()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "ACLManager"
+signature = "getACLManager()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "PriceOracle"
+signature = "getPriceOracle()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "PoolDataProvider"
+signature = "getPoolDataProvider()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "ACLAdmin"
+signature = "getACLAdmin()"
+on = "PoolAddressesProvider"
 
 [[target]]
 id = "aave-v3-pool-arb"
@@ -81,6 +105,30 @@ selectors = ["freshness", "config_drift"]
 kind = "audit"
 label = "Aave V3 audits (shared codebase)"
 url = "https://github.com/aave/aave-v3-core/tree/master/audits"
+# related system contracts, walked live via view getters (see `candidates` command)
+[[target.related_calls]]
+label = "PoolAddressesProvider"
+signature = "ADDRESSES_PROVIDER()"
+[[target.related_calls]]
+label = "PoolConfigurator"
+signature = "getPoolConfigurator()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "ACLManager"
+signature = "getACLManager()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "PriceOracle"
+signature = "getPriceOracle()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "PoolDataProvider"
+signature = "getPoolDataProvider()"
+on = "PoolAddressesProvider"
+[[target.related_calls]]
+label = "ACLAdmin"
+signature = "getACLAdmin()"
+on = "PoolAddressesProvider"
 
 # --- Multicall3: identical address+bytecode across chains. Config-drift NEGATIVE
 #     control (should show zero drift) and a known-good template (exclusion). ---
